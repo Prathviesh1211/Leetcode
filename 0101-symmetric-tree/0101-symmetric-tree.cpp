@@ -11,12 +11,14 @@
  */
 class Solution {
 public:
-    bool fn(TreeNode* left,TreeNode* right){
-        if(!left || !right)return left==right;
-        if(left->val != right->val)return false;
-        return fn(left->left,right->right) && fn(left->right,right->left);
-    }
     bool isSymmetric(TreeNode* root) {
-        return (root==NULL) || fn(root->left,root->right);
+        if(!root)return 1;
+        return fn(root->left,root->right);
+    }
+    bool fn(TreeNode* p,TreeNode* q){
+        if(!p && !q)return 1;
+        if(!p != !q)return 0;
+        if(p->val!=q->val)return 0;
+        return fn(p->left,q->right) && fn(p->right,q->left);
     }
 };
