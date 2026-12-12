@@ -11,19 +11,11 @@
  */
 class Solution {
 public:
-
-    void fn(TreeNode* root){
-        if(!root)return;
-        TreeNode* temp=root->left;
-        root->left=root->right;
-        root->right=temp;
-        fn(root->left);
-        fn(root->right);
-    }
-
     TreeNode* invertTree(TreeNode* root) {
-        if(!root)return NULL;
-        fn(root);
+        if(!root)return nullptr;
+        TreeNode* temp=invertTree(root->left);
+        root->left=invertTree(root->right);
+        root->right=temp;
         return root;
     }
 };
