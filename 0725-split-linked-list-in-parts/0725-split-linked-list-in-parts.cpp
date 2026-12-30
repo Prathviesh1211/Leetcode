@@ -13,32 +13,32 @@ public:
     vector<ListNode*> splitListToParts(ListNode* head, int k) {
         vector<ListNode*> ans(k);
         if(!head)return ans;
+        ListNode* curr=head;
         int len=0;
-        ListNode* temp=head;
-        while(temp){
+        while(curr){
             len++;
-            temp=temp->next;
+            curr=curr->next;
         }
+        curr=head;
         int dist=len/k;
         int rem=len%k;
-        temp=head;
         for(int i=0;i<k;i++){
             int cnt=dist;
-            if(rem>0){
-                cnt+=1;
-                rem-=1;
+            if(rem){
+                cnt++;
+                rem--;
             }
-
-            ListNode* curr=temp;
-            ListNode* prev=nullptr;
-            int x=0;
-            while(x<cnt){
-                prev=temp;
-                temp=temp->next;
-                x++;
+            ListNode* newh=curr;
+            ListNode* prev=newh;
+            for(int j=1;j<cnt;j++){
+                curr=curr->next;
             }
-            if(prev)prev->next=nullptr;
-            ans[i]=curr;
+            if(curr){
+                ListNode* next=curr->next;
+                curr->next=nullptr;
+                curr=next;
+            }
+            ans[i]=newh;
         }
         return ans;
     }
